@@ -13,21 +13,19 @@ WORKDIR /app
 COPY ServerCompassDemo.csproj ./
 
 # Restore dependencies - cached unless .csproj changes
-RUN dotnet restore --runtime linux-musl-x64
+RUN dotnet restore
 
 # Copy remaining source files
 COPY . ./
 
-# Publish self-contained release binary
+# Publish release
 RUN dotnet publish ServerCompassDemo.csproj \
     --configuration Release \
-    --runtime linux-musl-x64 \
-    --self-contained false \
     --output /app/publish \
     --no-restore
 
 # ── Stage 2: runtime ──────────────────────────────────────────────────────────
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 
 WORKDIR /app
 
